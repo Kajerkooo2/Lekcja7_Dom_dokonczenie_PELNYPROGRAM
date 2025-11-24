@@ -97,6 +97,26 @@
                 android:layout_marginTop="12dp" />
 
             <Button
+                android:id="@+id/buttonGeneratePassword"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Wygeneruj Hasło"
+                android:textColor="@color/black"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="20dp"
+                android:padding="12dp" />
+
+            <TextView
+                android:id="@+id/tvGeneratedPassword"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Wygenerowane hasło: "
+                android:textSize="14sp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="8dp"
+                android:textStyle="bold" />
+
+            <Button
                 android:id="@+id/buttonCheckPassword"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

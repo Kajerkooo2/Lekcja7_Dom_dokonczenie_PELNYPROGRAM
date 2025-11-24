@@ -48,13 +48,28 @@
             android:textSize="16sp"
             android:padding="10dp"/>
 
-        <EditText
-            android:id="@+id/hasloPodajText"
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:ems="10"
-            android:inputType="textPassword"
-            android:text="123" />
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <EditText
+                android:id="@+id/hasloPodajText"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:ems="10"
+                android:inputType="textPassword"
+                android:text="123" />
+
+            <ImageButton
+                android:id="@+id/btnTogglePassword1"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@android:color/transparent"
+                android:src="@android:drawable/ic_menu_view"
+                android:contentDescription="Pokaż/ukryj hasło" />
+        </LinearLayout>
 
         <TextView
             android:id="@+id/halsoPowtorzView"
@@ -64,13 +79,28 @@
             android:padding="10dp"
             android:textSize="16sp"/>
 
-        <EditText
-            android:id="@+id/halsoPowtorzText"
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:ems="10"
-            android:inputType="textPassword"
-            android:text="123" />
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <EditText
+                android:id="@+id/halsoPowtorzText"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:ems="10"
+                android:inputType="textPassword"
+                android:text="123" />
+
+            <ImageButton
+                android:id="@+id/btnTogglePassword2"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@android:color/transparent"
+                android:src="@android:drawable/ic_menu_view"
+                android:contentDescription="Pokaż/ukryj hasło" />
+        </LinearLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -167,12 +197,11 @@
                 android:id="@+id/tvPasswordCheckNumber"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Haslo ma cyfre"
+                android:text="Haslo ma cyfrę"
                 android:textSize="16sp"
                 android:layout_gravity="center_horizontal"
                 android:layout_marginTop="12dp" />
         </LinearLayout>
-
 
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

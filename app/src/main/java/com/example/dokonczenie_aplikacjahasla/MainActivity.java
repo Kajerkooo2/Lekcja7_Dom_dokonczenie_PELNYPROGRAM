@@ -1,8 +1,11 @@
 package com.example.dokonczenie_aplikacjahasla;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.text.method.HideReturnsTransformationMethod;
+import android.text.method.PasswordTransformationMethod;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageButton;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
@@ -20,6 +23,9 @@ public class MainActivity extends AppCompatActivity {
     private final String UPPERCASE = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
     private final String NUMBERS = "0123456789";
     private final Random random = new Random();
+
+    private boolean isPasswordVisible1 = false;
+    private boolean isPasswordVisible2 = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -44,7 +50,11 @@ public class MainActivity extends AppCompatActivity {
         TextView passwordTextSpecialCase = findViewById(R.id.tvPasswordCheckSpecialCase);
         TextView passwordTextLength = findViewById(R.id.tvPasswordCheckLength);
         TextView passwordTextNumber = findViewById(R.id.tvPasswordCheckNumber);
-        TextView tvGeneratedPassword = findViewById(R.id.tvGeneratedPassword); // DODANE
+        TextView tvGeneratedPassword = findViewById(R.id.tvGeneratedPassword);
+
+        // DODANE: Przyciski pokaż/ukryj hasło
+        ImageButton btnTogglePassword1 = findViewById(R.id.btnTogglePassword1);
+        ImageButton btnTogglePassword2 = findViewById(R.id.btnTogglePassword2);
 
         confirmButton.setOnClickListener(v -> {
             String email = emailEdit.getText().toString();
@@ -74,18 +84,50 @@ public class MainActivity extends AppCompatActivity {
             passwordEdit.setText(generatedPassword);
             repeatPasswordEdit.setText(generatedPassword);
 
-            // DODANE: Wyświetlenie wygenerowanego hasła
             tvGeneratedPassword.setText("Wygenerowane hasło: " + generatedPassword);
-            tvGeneratedPassword.setTextColor(Color.rgb(0, 100, 0)); // Ciemnozielony kolor
+            tvGeneratedPassword.setTextColor(Color.rgb(0, 100, 0));
 
-            // Automatyczne sprawdzenie wygenerowanego hasła
             checkPasswordValidations(generatedPassword, passwordTextUpperCase, passwordTextLowerCase,
                     passwordTextSpecialCase, passwordTextLength, passwordTextNumber);
+        });
+
+        // DODANE: Listener dla pierwszego przycisku pokaż/ukryj
+        btnTogglePassword1.setOnClickListener(v -> {
+            if (isPasswordVisible1) {
+                // Ukryj hasło
+                passwordEdit.setTransformationMethod(PasswordTransformationMethod.getInstance());
+                btnTogglePassword1.setImageResource(android.R.drawable.ic_menu_view);
+            } else {
+                // Pokaż hasło
+                passwordEdit.setTransformationMethod(HideReturnsTransformationMethod.getInstance());
+                btnTogglePassword1.setImageResource(android.R.drawable.ic_menu_close_clear_cancel);
+            }
+            isPasswordVisible1 = !isPasswordVisible1;
+
+            // Przesuń kursor na koniec tekstu
+            passwordEdit.setSelection(passwordEdit.getText().length());
+        });
+
+        // DODANE: Listener dla drugiego przycisku pokaż/ukryj
+        btnTogglePassword2.setOnClickListener(v -> {
+            if (isPasswordVisible2) {
+                // Ukryj hasło
+                repeatPasswordEdit.setTransformationMethod(PasswordTransformationMethod.getInstance());
+                btnTogglePassword2.setImageResource(android.R.drawable.ic_menu_view);
+            } else {
+                // Pokaż hasło
+                repeatPasswordEdit.setTransformationMethod(HideReturnsTransformationMethod.getInstance());
+                btnTogglePassword2.setImageResource(android.R.drawable.ic_menu_close_clear_cancel);
+            }
+            isPasswordVisible2 = !isPasswordVisible2;
+
+            // Przesuń kursor na koniec tekstu
+            repeatPasswordEdit.setSelection(repeatPasswordEdit.getText().length());
         });
     }
 
     private String generateStrongPassword() {
-        int length = 12;
+        int length = 14;
         StringBuilder password = new StringBuilder();
 
         password.append(getRandomChar(UPPERCASE));
